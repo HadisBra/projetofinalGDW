@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Upload realizado</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" th:href="@{/css/upload-success.css}" />
+</head>
+<body>
+    <h2 th:text="${message}">Upload realizado com sucesso!</h2>
+    <div th:if="${consultaUrl}">
+        <a th:href="@{${consultaUrl}}">Ir para consulta de dados</a>
+    </div>
+</body>
+</html>

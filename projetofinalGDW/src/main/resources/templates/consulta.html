@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Consulta</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" th:href="@{/css/consulta.css}"/>
+    <!-- Adicione no <head> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+<div class="actions">
+    <a href="/produto/cadastrar">
+        <button class="btn" type="button">Cadastrar Produto</button>
+    </a>
+    <a href="/cliente/cadastrar">
+        <button class="btn" type="button">Cadastrar Cliente</button>
+    </a>
+    <a href="/upload" style="float:right;">
+        <button class="btn" type="button">Voltar ao upload</button>
+    </a>
+</div>
+
+<h2>Produtos</h2>
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Categoria</th>
+        <th>Estoque</th>
+        <th>Preço</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:each="p : ${produtos}">
+        <td th:text="${p.nome}"></td>
+        <td th:text="${p.descricao}"></td>
+        <td th:text="${p.categoria}"></td>
+        <td th:text="${p.estoque}"></td>
+        <td th:text="${p.preco}"></td>
+        <td class="table-actions">
+            <a th:href="@{'/produto/editar/' + ${p.id}}">Editar</a>
+            <a href="#" class="btn-deletar-produto" th:data-id="${p.id}">Deletar</a>   </tr>
+</table>
+
+<h2>Clientes</h2>
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Endereço</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:each="c : ${clientes}">
+        <td th:text="${c.nome}"></td>
+        <td th:text="${c.email}"></td>
+        <td th:text="${c.endereco}"></td>
+        <td th:text="${c.telefone}"></td>
+        <td class="table-actions">
+            <a th:href="@{'/cliente/editar/' + ${c.id}}">Editar</a>
+            <a href="#" class="btn-deletar-cliente" th:data-id="${c.id}">Deletar</a>
+        </td>
+    </tr>
+</table>
+<script th:src="@{/js/deletar.js}"></script>
+</body>
+</html>

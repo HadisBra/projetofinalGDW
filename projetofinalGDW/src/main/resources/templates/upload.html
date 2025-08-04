@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload XML</title>
+    <link rel="stylesheet" th:href="@{/css/upload.css}"/>
+</head>
+<body>
+<div class="container">
+    <h2>Upload <strong>XML</strong></h2>
+    <form method="post" enctype="multipart/form-data" th:action="@{/upload}">
+
+        <input type="file" name="file" accept=".xml" required/>
+
+        <p class="note">Você pode selecionar arquivos XML ou outros arquivos autorizados.</p>
+        <button class="upload-btn" type="submit">Confirmar Upload</button>
+        <div th:if="${success}">
+            <p style="color:green;">Upload realizado com sucesso!</p>
+            <a th:href="@{/consulta}">Ir para página de consulta dos dados</a>
+        </div>
+    </form>
+    <div th:if="${message}" style="color:red;">
+        <p th:text="${message}"></p>
+    </div>
+    <div th:if="${consultaUrl}">
+        <a th:href="${consultaUrl}" class="btn btn-primary">Ir para Consulta</a>
+    </div>
+</div>
+</body>
+</html>
